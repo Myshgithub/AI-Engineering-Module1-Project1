@@ -1,0 +1,43 @@
+## 🧪 Evaluation Report
+
+### Test Question 1
+* **Question:** "Which property management company should I avoid if I'm worried about mold?"
+* **Expected Ground-Truth Answer:** Varsity Properties (from doc_01.txt).
+* **Retrieved Chunks:** [Paste the source filename(s) your system fetched, e.g., doc_01.txt, doc_08.txt]
+* **System Output:** [Copy and paste the exact text Groq generated here]
+* **Accuracy Rating:** ✅ Accurate / 🟡 Partially Accurate / ❌ Inaccurate
+* **Notes:** (e.g., "The system successfully identified the landlord and perfectly cited doc_01.txt.")
+
+### Test Question 2
+* **Question:** "What are the hidden fees I need to look out for at The Summit Apartments?"
+* **Expected Ground-Truth Answer:** Mandatory utility packages and hidden trash valet fees (from doc_07.txt).
+* **Retrieved Chunks:** [Paste retrieved source filenames]
+* **System Output:** [Copy and paste the exact text Groq generated here]
+* **Accuracy Rating:** ### Test Question 3
+* **Question:** "When do seniors recommend starting the apartment hunt for next fall?"
+* **Expected Ground-Truth Answer:** Early October/November of the previous year (from doc_09.txt).
+* **Retrieved Chunks:** * **System Output:** * **Accuracy Rating:** ### Test Question 4
+* **Question:** "Is it safe to walk back to North-Side apartments alone past midnight?"
+* **Expected Ground-Truth Answer:** Generally well-lit, but students recommend taking the shuttle or walking with a friend due to poor lighting on 4th street (from doc_06.txt).
+* **Retrieved Chunks:** * **System Output:** * **Accuracy Rating:** ### Test Question 5 (Deliberate Out-of-Bounds/Failure Case)
+* **Question:** "What is the official university penalty for breaking a housing contract early?"
+* **Expected Ground-Truth Answer:** The system should state it cannot find this information because it is administrative/official knowledge, not student-generated knowledge.
+* **Retrieved Chunks:** [See what ChromaDB tried to fetch when it was confused]
+* **System Output:** [Verify if the system successfully said "I cannot find an answer..." or if it hallucinated]
+* **Accuracy Rating:** ```
+
+---
+
+## 🔎 Analyzing Your Failure Case (Required Feature)
+
+Once you complete the 5 tests, look closely at **Test Question 5**. 
+* If your system successfully stated, *"I cannot find an answer to this in the student-generated knowledge base,"* then your **grounding guardrails worked perfectly**. Write down that the failure mode was successfully intercepted!
+* If your system pulled an irrelevant chunk about an off-campus apartment lease and tried to guess an answer, **that is your documented failure case**. 
+
+Add a brief paragraph right under your evaluation report like this:
+
+> ### 🛑 Failure Case Analysis
+> **What happened:** On Question 5, the system was asked about official university policies. 
+> **Why it happened:** Because our database only holds informal student reviews, ChromaDB retrieved chunks that mentioned the word "contract" or "housing" from general apartment discussions. The LLM was forced to handle irrelevant text context, showing how semantic search can sometimes surface false positives when a topic is entirely missing from the codebase.
+
+Go ahead and run those 5 questions through your terminal now! Let me know if any of them give an unexpected answer.
